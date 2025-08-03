@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fictional Product Landing - TechNova</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* Reset & base */
+    * {
+      margin: 0; padding: 0; box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #0f2027;
+      background: linear-gradient(120deg, #2c5364, #203a43, #0f2027);
+      color: #fff;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      background: rgba(0,0,0,0.85);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 10%;
+      z-index: 999;
+      transition: box-shadow 0.3s ease;
+    }
+    header.scrolled {
+      box-shadow: 0 4px 15px rgba(0,255,240,0.5);
+      background: rgba(0,0,0,0.95);
+    }
+    .logo {
+      font-weight: 700;
+      font-size: 1.8rem;
+      color: #00fff0;
+      letter-spacing: 2px;
+      user-select: none;
+    }
+    nav {
+      display: flex;
+      gap: 25px;
+    }
+    nav a {
+      font-weight: 600;
+      position: relative;
+      padding: 5px 0;
+      transition: color 0.3s ease;
+    }
+    nav a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      background: #00fff0;
+      left: 0;
+      bottom: 0;
+      transition: width 0.3s ease;
+      border-radius: 2px;
+    }
+    nav a:hover::after,
+    nav a:focus::after {
+      width: 100%;
+    }
+    nav a:hover,
+    nav a:focus {
+      color: #00fff0;
+    }
+
+    /* Hamburger menu for mobile */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      width: 25px;
+      height: 20px;
+      justify-content: space-between;
+    }
+    .hamburger div {
+      height: 3px;
+      background: #00fff0;
+      border-radius: 2px;
+      transition: all 0.3s ease;
+    }
+    nav.mobile-active {
+      position: fixed;
+      top: 60px;
+      right: 0;
+      background: rgba(0,0,0,0.95);
+      flex-direction: column;
+      width: 200px;
+      padding: 20px;
+      gap: 20px;
+      box-shadow: -4px 0 15px rgba(0,255,240,0.4);
+      transform: translateX(0);
+      transition: transform 0.3s ease;
+      z-index: 999;
+    }
+    nav.mobile-hidden {
+      transform: translateX(100%);
+      transition: transform 0.3s ease;
+    }
+
+    /* Hero Section */
+    .hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 100px 10%;
+      gap: 50px;
+      flex-wrap: wrap;
+      min-height: 80vh;
+      animation: fadeInUp 1s ease forwards;
+      opacity: 0;
+    }
+    .hero-content {
+      flex: 1 1 400px;
+      max-width: 600px;
+    }
+    .hero-content h1 {
+      font-size: 3rem;
+      margin-bottom: 20px;
+      line-height: 1.1;
+      background: linear-gradient(90deg, #00fff0, #2c5364);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-content p {
+      font-size: 1.3rem;
+      margin-bottom: 30px;
+      color: #c0fefc;
+    }
+    .btn-primary {
+      background: linear-gradient(90deg, #00fff0, #2c5364);
+      color: #000;
+      padding: 15px 30px;
+      border: none;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0,255,240,0.6);
+      transition: all 0.3s ease;
+      user-select: none;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+    .btn-primary:hover,
+    .btn-primary:focus {
+      background: linear-gradient(90deg, #2c5364, #00fff0);
+      box-shadow: 0 12px 25px rgba(0,255,240,0.8);
+      transform: scale(1.05);
+      outline: none;
+    }
+    .hero-image {
+      flex: 1 1 400px;
+      animation: fadeInRight 1.2s ease forwards;
+      opacity: 0;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0,255,240,0.5);
+    }
+    .hero-image img {
+      border-radius: 15px;
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+      cursor: pointer;
+    }
+    .hero-image img:hover {
+      transform: scale(1.05) rotate(2deg);
+    }
+
+    /* Features */
+    #features {
+      padding-top: 60px;
+      text-align: center;
+      animation: fadeInUp 1.4s ease forwards;
+      opacity: 0;
+    }
+    #features h2 {
+      font-size: 2.8rem;
+      margin-bottom: 40px;
+      letter-spacing: 1.2px;
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 30px;
+      max-width: 1100px;
+      margin: 0 auto 80px auto;
+      padding: 0 20px;
+    }
+    .feature-card {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 30px 20px;
+      border-radius: 20px;
+      box-shadow: 0 0 15px rgba(0,255,240,0.3);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: default;
+      user-select: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      color: #00fff0;
+    }
+    .feature-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 25px 50px rgba(0,255,240,0.7);
+      background: linear-gradient(135deg, #00fff0, #2c5364);
+      color: #000;
+    }
+    .feature-card .icon {
+      font-size: 3rem;
+      user-select: none;
+    }
+    .feature-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+      user-select: none;
+    }
+    .feature-card p {
+      font-size: 1rem;
+      user-select: none;
+    }
+
+    /* About */
+    #about {
+      max-width: 900px;
+      margin: 0 auto 100px auto;
+      padding: 0 20px;
+      animation: fadeInUp 1.6s ease forwards;
+      opacity: 0;
+    }
+    #about h2 {
+      font-size: 2.5rem;
+      text-align: center;
+      margin-bottom: 20px;
+      letter-spacing: 1px;
+      color: #00fff0;
+    }
+    #about p {
+      font-size: 1.2rem;
+      color: #b0f0f3;
+      line-height: 1.7;
+      text-align: center;
+    }
+
+    /* Signup */
+    #signup {
+      background: rgba(0, 255, 240, 0.1);
+      padding: 60px 10%;
+      border-radius: 30px;
+      max-width: 700px;
+      margin: 0 auto 80px auto;
+      box-shadow: 0 0 40px rgba(0,255,240,0.3);
+      animation: fadeInUp 1.8s ease forwards;
+      opacity: 0;
+      text-align: center;
+      user-select: none;
+    }
+    #signup h2 {
+      font-size: 2.3rem;
+      margin-bottom: 15px;
+      color: #00fff0;
+    }
+    #signup p {
+      font-size: 1.1rem;
+      margin-bottom: 30px;
+      color: #0c4e51;
+    }
+    #signup form {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    #signup input[type="email"] {
+      padding: 15px 20px;
+      border-radius: 50px;
+      border: none;
+      font-size: 1rem;
+      flex: 1 1 250px;
+      outline: none;
+      transition: box-shadow 0.3s ease;
+    }
+    #signup input[type="email"]:focus {
+      box-shadow: 0 0 15px #00fff0;
+      background: #e0ffff33;
+    }
+    #signup button {
+      background: #00fff0;
+      border: none;
+      border-radius: 50px;
+      padding: 15px 30px;
+      font-weight: 700;
+      cursor: pointer;
+      color: #000;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+    #signup button:hover,
+    #signup button:focus {
+      background: #02cfc2;
+      transform: scale(1.1);
+      outline: none;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 20px 10%;
+      font-size: 0.9rem;
+      color: #777;
+      user-select: none;
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    @keyframes fadeInRight {
+      from {
+        opacity: 0;
+        transform: translateX(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 80px 5%;
+      }
+      .hero-content, .hero-image {
+        flex: unset;
+        max-width: 100%;
+      }
+      nav {
+        display: none;
+      }
+      .hamburger {
+        display: flex;
+      }
+      nav.mobile-active {
+        display: flex;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">TechNova</div>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#about">About</a>
+      <a href="#signup">Sign Up</a>
+    </nav>
+    <div class="hamburger" aria-label="Toggle menu" tabindex="0">
+      <div></div>
+      <div></div>
+      <div></div>
+    </div>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <h1>Revolutionize Your Workflow</h1>
+      <p>Experience the next-gen productivity tool designed for modern professionals.</p>
+      <button class="btn-primary" onclick="alert('Thanks for clicking!');">Get Started</button>
+    </div>
+    <div class="hero-image">
+      <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=800&q=80" alt="Product Mockup" />
+    </div>
+  </section>
+
+  <section id="features">
+    <h2>Features</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="icon">⚡</div>
+        <h3>Lightning Fast</h3>
+        <p>Optimized for speed to keep you productive and efficient.</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon">🎨</div>
+        <h3>Intuitive Design</h3>
+        <p>A clean and simple interface for an effortless experience.</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon">🔒</div>
+        <h3>Secure</h3>
+        <p>Built with security in mind, protecting your valuable data.</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon">📱</div>
+        <h3>Multi-Device</h3>
+        <p>Works seamlessly across your laptop, tablet, and phone.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <h2>About TechNova</h2>
+    <p>TechNova is created by a passionate team committed to making your daily tasks easier through innovative software solutions. Our mission is to empower individuals and teams to reach their full potential.</p>
+  </section>
+
+  <section id="signup">
+    <h2>Stay Updated</h2>
+    <p>Subscribe to get the latest news and updates about TechNova.</p>
+    <form onsubmit="event.preventDefault(); alert('Thank you for subscribing!');">
+      <input type="email" placeholder="Enter your email" required />
+      <button type="submit" class="btn-primary">Subscribe</button>
+    </form>
+  </section>
+
+  <footer>
+    &copy; 2025 TechNova. All rights reserved.
+  </footer>
+
+  <script>
+    // Hamburger menu toggle
+    const hamburger = document.querySelector('.hamburger');
+    const nav = document.querySelector('nav');
+
+    hamburger.addEventListener('click', () => {
+      if(nav.classList.contains('mobile-active')) {
+        nav.classList.remove('mobile-active');
+        nav.classList.add('mobile-hidden');
+      } else {
+        nav.classList.add('mobile-active');
+        nav.classList.remove('mobile-hidden');
+      }
+    });
+
+    // Accessibility: Toggle menu with keyboard (Enter key)
+    hamburger.addEventListener('keydown', e => {
+      if(e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        hamburger.click();
+      }
+    });
+
+    // Add shadow on scroll to header
+    window.addEventListener('scroll', () => {
+      const header = document.querySelector('header');
+      if(window.scrollY > 10) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+
+    // Fade in animations on page load
+    window.addEventListener('load', () => {
+      document.querySelector('.hero').style.opacity = 1;
+      document.querySelector('#features').style.opacity = 1;
+      document.querySelector('#about').style.opacity = 1;
+      document.querySelector('#signup').style.opacity = 1;
+    });
+  </script>
+
+</body>
+</html>
